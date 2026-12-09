@@ -34,7 +34,7 @@ final class ServicesTest extends TestCase
         [, $body] = PluginGitpluginsUpdatecheck::buildDigest(self::ROWS, true);
         self::assertStringContainsString("\n\nNos Produits et Services\n", $body);
         foreach (PluginGitpluginsServices::SERVICES as $svc) {
-            self::assertStringContainsString("\n{$svc['icon']} {$svc['label']} : {$svc['url']}", $body);
+            self::assertStringContainsString("\n" . trim("{$svc['icon']} {$svc['label']}") . " : {$svc['url']}", $body);
         }
         self::assertStringContainsString('comm: 1.0.0 → 1.1.0', $body);
     }
@@ -67,8 +67,8 @@ final class ServicesTest extends TestCase
         $brand = json_decode((string) file_get_contents($file), true, 32, JSON_THROW_ON_ERROR);
         self::assertSame($brand['services_title'], PluginGitpluginsServices::TITLE);
         self::assertSame(
-            array_map(static fn (array $s): array => [$s['icon'] ?? '', $s['label'], $s['url']], $brand['services']),
-            array_map(static fn (array $s): array => [$s['icon'], $s['label'], $s['url']], PluginGitpluginsServices::SERVICES)
+            array_map(static fn (array $s): array => [$s['icon'] ?? '', $s['icon_url'] ?? '', $s['label'], $s['url']], $brand['services']),
+            array_map(static fn (array $s): array => [$s['icon'], $s['icon_url'] ?? '', $s['label'], $s['url']], PluginGitpluginsServices::SERVICES)
         );
     }
 
@@ -84,6 +84,12 @@ final class ServicesTest extends TestCase
             ['url' => 'javascript:alert(1)'],
             ['url' => 'https://www.convergent.tn/x" onclick="alert(1)'],
             ['icon' => '<b>'],
+            ['icon_url' => 'http://cdn.convergent.tn/x.png'],
+            ['icon_url' => 'https://evil.example/x.png'],
+            ['icon_url' => 'https://cdn.convergent.tn.evil.example/x.png'],
+            ['icon_url' => 'https://cdn.convergent.tn/x.svg'],
+            ['icon_url' => 'https://cdn.convergent.tn/x.png" onerror="alert(1)'],
+            ['icon_url' => "https://cdn.convergent.tn/x.png\n"],
             ['label' => "a\nb"],
             ['label' => ''],
         ] as $patch) {

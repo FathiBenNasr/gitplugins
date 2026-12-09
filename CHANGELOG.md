@@ -5,6 +5,19 @@ All notable changes to **Git Plugin Installer** (`gitplugins`) are documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.8] - 2026-12-09
+
+Same change as 1.0.12 on the other line. Reinstall after copying the files. No schema change.
+
+### Changed
+- **Kashef and Raqib lose the 🧭 and 📡 emoji** in the "Nos Produits et Services" menu: the other footers now
+  show their real favicon (a PNG on `cdn.convergent.tn`, `icon_url` key, as in `brand.json`). The update digest
+  is plain text, so here both entries carry their label alone.
+
+### Security
+- `icon_url` only accepts a PNG over https on `cdn.convergent.tn`; one invalid entry drops the whole menu.
+  Tests added.
+
 ## [1.1.7] - 2026-12-09
 
 **Reinstall required** after updating the files, as for every version bump. No schema change.
