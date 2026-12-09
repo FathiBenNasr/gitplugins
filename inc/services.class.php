@@ -34,6 +34,8 @@ final class PluginGitpluginsServices
         ['icon' => "\u{1F4E7}",         'label' => 'Messagerie Sky',         'url' => 'https://smail.tn/'],
         ['icon' => "\u{1F6E0}\u{FE0F}", 'label' => 'GLPI infogéré',          'url' => 'https://www.convergent.tn/glpi.html'],
         ['icon' => "\u{1F50D}",         'label' => 'Audit de cybersécurité', 'url' => 'https://www.convergent.tn/audit-cyber.html'],
+        ['icon' => "\u{1F9ED}",         'label' => 'Kashef, audit de pare-feu', 'url' => 'https://www.convergent.tn/blog/posts/kashef-audit-pare-feu/'],
+        ['icon' => "\u{1F4E1}",         'label' => 'Raqib, trafic du pare-feu', 'url' => 'https://www.convergent.tn/blog/posts/raqib-journaux-pare-feu/'],
     ];
 
     /** Menu links: https, Convergent's own domains only. */

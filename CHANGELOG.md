@@ -5,6 +5,15 @@ All notable changes to **Git Plugin Installer** (`gitplugins`) are documented in
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.7] - 2026-12-09
+
+**Reinstall required** after updating the files, as for every version bump. No schema change.
+
+### Added
+- **Two entries at the end of the "Nos Produits et Services" footer menu**: 🧭 Kashef, audit de
+  pare-feu and 📡 Raqib, trafic du pare-feu, pointing to their pages on the Convergent blog.
+  Same list as the notification templates (a test compares them).
+
 ## [1.1.6] - 2026-11-16
 
 Same change as 1.0.10 on the GLPI 11 line. Reinstall after copying the files. No schema change.
