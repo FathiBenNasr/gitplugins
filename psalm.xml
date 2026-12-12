@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<psalm xmlns="https://getpsalm.org/schema/config"
+    errorLevel="8"
+    phpVersion="8.2"
+    findUnusedCode="false"
+    findUnusedBaselineEntry="false"
+    resolveFromConfigFile="true"
+    autoloader=".qualite/outils/constants.php"
+>
+    <!-- Analyse de teinte, lancée avant chaque push. Seuls les flux Tainted bloquent. -->
+    <projectFiles>
+        <file name="setup.php"/>
+        <file name="hook.php"/>
+        <directory name="inc"/>
+        <directory name="front"/>
+        <directory name="ajax"/>
+        <ignoreFiles allowMissingFiles="true">
+            <directory name="vendor"/>
+            <directory name="tests"/>
+        </ignoreFiles>
+    </projectFiles>
+    <extraFiles>
+        <directory name=".qualite/glpi-src"/>
+        <directory name=".qualite/vendor/symfony/http-kernel/Exception"/>
+    </extraFiles>
+    <stubs>
+        <file name=".qualite/outils/psalm-taint-stubs.php"/>
+    </stubs>
+</psalm>

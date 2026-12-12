@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- Style — lancé avant chaque push. Appliqué aux fichiers modifiés par un push. -->
+<ruleset name="glpi-plugin">
+    <description>PSR-12, adapted to GLPI plugin conventions.</description>
+    <arg name="extensions" value="php"/>
+    <rule ref="PSR12">
+        <!-- GLPI autoloads plugin classes as PluginXxxYyy from inc/: no namespace possible. -->
+        <exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>
+        <exclude name="Squiz.Classes.ValidClassName.NotPascalCase"/>
+        <!-- Long SQL, URLs and messages read better unbroken; not a defect. -->
+        <exclude name="Generic.Files.LineLength"/>
+        <!-- front/ and setup.php declare GLPI hooks and run code: by design. -->
+        <exclude name="PSR1.Files.SideEffects.FoundWithSymbols"/>
+    </rule>
+</ruleset>

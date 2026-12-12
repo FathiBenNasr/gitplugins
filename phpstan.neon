@@ -1,0 +1,24 @@
+# Analyse statique (PHPStan), lancée avant chaque push.
+# Lancer : phpstan analyse --memory-limit=2G
+# Sources de GLPI et outils communs : liens du dossier .qualite/ (non versionné).
+
+parameters:
+    level: 6
+    phpVersion: 80200
+    paths:
+        - setup.php
+        - hook.php
+        - inc
+        - front
+        - ajax
+    excludePaths:
+        analyseAndScan:
+            - vendor (?)
+            - tests (?)
+    scanDirectories:
+        - .qualite/glpi-src
+        - .qualite/vendor/symfony/http-kernel/Exception
+        - .qualite/vendor/tecnickcom/tcpdf
+    bootstrapFiles:
+        - .qualite/outils/constants.php
+        - setup.php
